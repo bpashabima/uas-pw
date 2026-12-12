@@ -118,5 +118,28 @@ unset($_SESSION['error'], $_SESSION['success']);
                </svg>`;
     }
     </script>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const authBox = document.querySelector(".login-container");
+        const switchLinks = document.querySelectorAll(".register-link a");
+
+        switchLinks.forEach(function (link) {
+            link.addEventListener("click", function (e) {
+                const targetUrl = this.getAttribute("href");
+                if (!targetUrl || targetUrl === "#") return;
+
+                e.preventDefault();
+                if (authBox) {
+                    authBox.classList.add("is-leaving");
+                }
+                setTimeout(function () {
+                    window.location.href = targetUrl;
+                }, 260);
+            });
+        });
+    });
+    </script>
+
 </body>
 </html>
