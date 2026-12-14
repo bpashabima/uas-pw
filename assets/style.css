@@ -101,11 +101,40 @@ body {
     justify-content: center;
     align-items: center;
     padding: 40px 24px;
+    overflow-x: hidden;
+}
+
+@keyframes authSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(28px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes authSlideOut {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(-28px);
+    }
 }
 
 .login-container {
     width: 100%;
     max-width: 380px;
+    animation: authSlideIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.login-container.is-leaving {
+    animation: authSlideOut 0.28s cubic-bezier(0.4, 0, 1, 1) forwards;
+    pointer-events: none;
 }
 
 .login-header {
@@ -207,13 +236,17 @@ body {
 }
 
 .register-link a {
+    position: relative;
+    display: inline-block;
     color: #06686C;
     text-decoration: none;
     font-weight: 600;
+    transition: transform 0.2s ease, color 0.2s ease;
 }
 
 .register-link a:hover {
     text-decoration: underline;
+    transform: translateX(3px);
 }
 
 .footer {
@@ -850,14 +883,19 @@ body:not(.dark-mode) .dashboard-grid .panel-card:first-child .funnel-bar {
     font-size: 14px;
 }
 
-/* Dashboard Footer */
+/* Dashboard Footer (Kapsul Membulat Selaras dengan Topbar & Kartu) */
 .dashboard-footer {
-    background-color: #ffffff;
-    border-top: 1px solid #e2e8f0;
-    padding: 16px 32px;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 999px;
+    margin: 0 28px 20px 24px;
+    padding: 14px 24px;
     text-align: center;
     font-size: 13px;
     color: #64748b;
+    box-shadow: 0 8px 24px rgba(6, 104, 108, 0.05);
 }
 
 /* =========================================
@@ -1393,8 +1431,11 @@ body.dark-mode .topbar {
 
 body.dark-mode .dashboard-footer {
     background-color: #1e293b !important;
-    border-top: 1px solid #334155 !important;
+    border: 1px solid #334155 !important;
+    border-radius: 999px !important;
+    margin: 0 28px 20px 24px;
     color: #94a3b8;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 }
 
 body.dark-mode .company-badge {
@@ -1589,7 +1630,9 @@ body.dark-mode .sales-chip {
     color: #06686C !important;
 }
 
-/* Responsive */
+/* =========================================================
+   RESPONSIVE TABLET & ANDROID / MOBILE SELARAS DESKTOP
+   ========================================================= */
 @media (max-width: 900px) {
     .form-grid-3,
     .form-grid-2 {
@@ -1598,80 +1641,118 @@ body.dark-mode .sales-chip {
 }
 
 @media (max-width: 768px) {
-    .app-wrapper {
-        flex-direction: column;
-    }
     .left-side {
         display: none;
     }
+
+    /* Pertahankan Floating Pill Sidebar di Sisi Kiri */
     .sidebar {
-        position: static !important;
-        height: auto !important;
-        width: 100% !important;
-        border-radius: 0 !important;
+        position: fixed !important;
+        top: 12px !important;
+        left: 10px !important;
+        height: calc(100vh - 24px) !important;
+        width: 210px !important;
+        border-radius: 28px !important;
+        z-index: 200;
     }
-    .main-area,
+
+    .sidebar.collapsed {
+        width: 62px !important;
+        border-radius: 999px !important;
+    }
+
+    .sidebar-brand {
+        height: 68px;
+        margin: 0 8px 8px;
+    }
+
+    .sidebar-brand .sidebar-logo,
+    .sidebar.collapsed .sidebar-brand .sidebar-logo {
+        height: 36px !important;
+    }
+
+    .sidebar.collapsed .nav-item {
+        width: 42px;
+        height: 42px;
+    }
+
+    .nav-icon-wrap {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+    }
+
+    .nav-icon-img {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Sesuaikan Jarak Main Area agar Tidak Tertutup Sidebar Kiri */
+    .main-area {
+        margin-left: 230px !important;
+    }
+
     body:has(.sidebar.collapsed) .main-area {
-        margin-left: 0 !important;
+        margin-left: 82px !important;
     }
+
+    /* Topbar & Footer Tetap Kapsul Melayang */
     body:not(.dark-mode) .topbar,
     body.dark-mode .topbar {
-        margin: 0 !important;
-        border-radius: 0 !important;
+        margin: 12px 12px 0 8px !important;
+        padding: 0 14px !important;
+        height: 54px !important;
+        border-radius: 999px !important;
     }
+
+    .company-badge {
+        font-size: 11px !important;
+        padding: 5px 10px !important;
+        max-width: 150px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .user-info {
+        display: none;
+    }
+
     .content-area {
-        padding: 20px 16px !important;
+        padding: 16px 12px 20px 8px !important;
     }
+
+    .page-header h1,
+    .page-header-flex h1 {
+        font-size: 22px !important;
+    }
+
+    /* Kartu KPI 2 Kolom di Layar HP agar Ringkas Seperti Desktop */
     .kpi-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px !important;
     }
-}
 
-/* =========================================================
-   ANIMASI PERPINDAHAN HALAMAN LOGIN <-> REGISTER
-   ========================================================= */
-@keyframes authSlideIn {
-    from {
-        opacity: 0;
-        transform: translateX(28px);
+    .kpi-card {
+        padding: 14px !important;
+        border-radius: 16px !important;
+        gap: 10px !important;
     }
-    to {
-        opacity: 1;
-        transform: translateX(0);
+
+    .kpi-value {
+        font-size: 20px !important;
     }
-}
 
-@keyframes authSlideOut {
-    from {
-        opacity: 1;
-        transform: translateX(0);
+    .panel-card {
+        padding: 16px !important;
+        border-radius: 18px !important;
     }
-    to {
-        opacity: 0;
-        transform: translateX(-28px);
+
+    .dashboard-footer,
+    body.dark-mode .dashboard-footer {
+        margin: 0 12px 14px 8px !important;
+        padding: 10px 14px !important;
+        font-size: 11px !important;
+        border-radius: 999px !important;
     }
-}
-
-.right-side {
-    overflow-x: hidden;
-}
-
-.login-container {
-    animation: authSlideIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.login-container.is-leaving {
-    animation: authSlideOut 0.28s cubic-bezier(0.4, 0, 1, 1) forwards;
-    pointer-events: none;
-}
-
-/* Efek underline animasi pada link "Daftar sekarang" / "Masuk" */
-.register-link a {
-    position: relative;
-    display: inline-block;
-    transition: transform 0.2s ease, color 0.2s ease;
-}
-
-.register-link a:hover {
-    transform: translateX(3px);
 }
